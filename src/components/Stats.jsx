@@ -61,17 +61,17 @@ function Counter({ value, decimals = 0, suffix = '' }) {
 
 export default function Stats() {
   return (
-    <section aria-labelledby="stats-title" className="bg-mist py-14 sm:py-16">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section aria-labelledby="stats-title" className="border-b border-ink/10 bg-cream py-14 sm:py-16">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <h2 id="stats-title" className="sr-only">
           成果數據
         </h2>
         <Reveal>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-10 rounded-3xl border border-primary/10 bg-white px-6 py-10 shadow-soft sm:px-10 lg:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
             {STATS.map((stat) => (
               <div key={stat.label} className="flex flex-col-reverse gap-2 text-center lg:text-left">
-                <dt className="text-sm font-medium leading-snug text-primary/70">{stat.label}</dt>
-                <dd className="font-heading text-4xl font-extrabold tracking-tight text-primary sm:text-5xl">
+                <dt className="text-sm font-medium leading-snug text-ink/60">{stat.label}</dt>
+                <dd className="font-display text-5xl font-normal tracking-tight text-ink sm:text-6xl">
                   <Counter
                     value={stat.value}
                     decimals={stat.decimals ?? 0}

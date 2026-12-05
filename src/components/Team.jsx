@@ -27,29 +27,31 @@ export default function Team() {
     <section
       id="team"
       aria-labelledby="team-title"
-      className="scroll-mt-24 bg-mist py-20 sm:py-28"
+      className="scroll-mt-24 bg-cream py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           id="team-title"
           eyebrow="Team"
-          title="教你的人"
+          title="教你嘅人"
           lead="導師全部來自工程及培訓前線，明白中小企時間緊，所以課堂全部以「做到為止」設計。"
         />
 
         <div className="grid gap-6 md:grid-cols-3">
           {TEAM.map((member, i) => (
             <Reveal key={member.name} delay={i * 90}>
-              <article className="group h-full rounded-3xl border border-primary/10 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift">
+              <article className="group h-full rounded-[1.75rem] border border-ink/10 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift">
                 <span
                   aria-hidden="true"
-                  className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary font-heading text-lg font-extrabold tracking-wide text-accent transition-transform duration-300 group-hover:-rotate-3"
+                  className="flex h-16 w-16 items-center justify-center rounded-full bg-ink font-display text-2xl text-amber transition-transform duration-300 group-hover:-rotate-3"
                 >
                   {member.initials}
                 </span>
-                <h3 className="mt-6 font-heading text-lg font-bold text-primary">{member.name}</h3>
-                <p className="mt-1 text-sm font-semibold text-primary/70">{member.role}</p>
-                <p className="mt-4 text-sm leading-relaxed text-primary/70">{member.bio}</p>
+                <h3 className="mt-6 font-display text-2xl font-normal text-ink">{member.name}</h3>
+                <p className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-ink/55">
+                  {member.role}
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-ink/65">{member.bio}</p>
               </article>
             </Reveal>
           ))}

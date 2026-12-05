@@ -4,17 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#0A2540',
-        accent: '#7FD1C9',
-        mist: '#F2F8F8',
+        ink: '#181611',
+        cream: '#F3F0E9',
+        'cream-card': '#ECE8DC',
+        amber: '#E08A3C',
       },
       fontFamily: {
-        heading: ['Inter', 'PingFang HK', 'Microsoft JhengHei', 'system-ui', 'sans-serif'],
-        body: ['Manrope', 'PingFang HK', 'Microsoft JhengHei', 'system-ui', 'sans-serif'],
+        display: ['"Instrument Serif"', '"Noto Serif TC"', 'Georgia', 'serif'],
+        sans: ['Manrope', '"PingFang HK"', '"Microsoft JhengHei"', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        soft: '0 24px 60px -34px rgba(10, 37, 64, 0.45)',
-        lift: '0 30px 70px -40px rgba(10, 37, 64, 0.55)',
+        soft: '0 24px 60px -34px rgba(24, 22, 17, 0.4)',
+        lift: '0 30px 70px -40px rgba(24, 22, 17, 0.5)',
       },
       keyframes: {
         'fade-up': {

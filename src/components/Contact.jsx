@@ -41,7 +41,7 @@ const CONTACT_POINTS = [
 ];
 
 const inputClasses =
-  'w-full rounded-xl border border-primary/15 bg-white px-4 py-3.5 text-sm text-primary placeholder:text-primary/70 transition-all duration-200 focus:border-primary/40 focus:outline-none focus:ring-2 focus:ring-accent sm:text-base';
+  'w-full rounded-xl border border-ink/15 bg-cream/60 px-4 py-3.5 text-sm text-ink placeholder:text-ink/70 transition-all duration-200 focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-amber sm:text-base';
 
 export default function Contact() {
   const [form, setForm] = useState(INITIAL_FORM);
@@ -84,9 +84,9 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="scroll-mt-24 bg-mist py-20 sm:py-28"
+      className="scroll-mt-24 bg-cream py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           id="contact-title"
           eyebrow="Contact"
@@ -94,12 +94,12 @@ export default function Contact() {
           lead="留低資料，我哋會喺 1 個工作天內聯絡你，安排 15 分鐘免費查詢。"
         />
 
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-          {/* Contact details */}
+        <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+          {/* Contact details — dark panel */}
           <Reveal>
-            <div className="rounded-[2rem] bg-primary p-7 text-mist shadow-lift sm:p-9">
-              <h3 className="font-heading text-xl font-bold">直接聯絡 abc company</h3>
-              <p className="mt-3 text-sm leading-relaxed text-mist/70">
+            <div className="h-full rounded-[2rem] bg-ink p-7 text-cream shadow-lift sm:p-9">
+              <h3 className="font-display text-3xl font-normal">直接聯絡 abc company</h3>
+              <p className="mt-3 text-sm leading-relaxed text-cream/65">
                 想先了解課程是否適合你嘅團隊？歡迎直接搵我哋，冇壓力、唔 hard sell。
               </p>
 
@@ -109,17 +109,17 @@ export default function Contact() {
                     <>
                       <span
                         aria-hidden="true"
-                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-accent"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-amber"
                       >
                         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                           {point.icon}
                         </svg>
                       </span>
                       <span>
-                        <span className="block text-xs font-semibold uppercase tracking-widest text-mist/60">
+                        <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/55">
                           {point.label}
                         </span>
-                        <span className="mt-1 block text-mist font-semibold">{point.value}</span>
+                        <span className="mt-1 block text-base font-semibold">{point.value}</span>
                       </span>
                     </>
                   );
@@ -129,7 +129,7 @@ export default function Contact() {
                       {point.href ? (
                         <a
                           href={point.href}
-                          className="flex items-center gap-4 rounded-2xl p-2 -m-2 transition-colors hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          className="-m-2 flex items-center gap-4 rounded-2xl p-2 transition-colors hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber"
                         >
                           {content}
                         </a>
@@ -141,15 +141,15 @@ export default function Contact() {
                 })}
               </ul>
 
-              <p className="mt-8 rounded-2xl bg-accent/15 px-4 py-3.5 text-sm leading-relaxed text-mist/85">
+              <p className="mt-8 rounded-2xl bg-amber/15 px-4 py-3.5 text-sm leading-relaxed text-cream/85">
                 查詢完全免費 — 告訴我哋你嘅業務，我哋會建議最適合的學習路徑。
               </p>
             </div>
           </Reveal>
 
-          {/* Form */}
+          {/* Form — white card */}
           <Reveal delay={120}>
-            <div className="rounded-[2rem] border border-primary/10 bg-white/70 p-6 shadow-soft backdrop-blur-xl sm:p-9">
+            <div className="h-full rounded-[2rem] border border-ink/10 bg-white p-6 shadow-soft sm:p-9">
               {submitted ? (
                 <div
                   role="status"
@@ -158,32 +158,36 @@ export default function Contact() {
                 >
                   <span
                     aria-hidden="true"
-                    className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-primary"
+                    className="flex h-16 w-16 items-center justify-center rounded-full bg-ink text-amber"
                   >
                     <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M20 6L9 17l-5-5" />
                     </svg>
                   </span>
-                  <h3 className="font-heading text-2xl font-bold text-primary">多謝你嘅查詢！</h3>
-                  <p className="max-w-sm text-sm leading-relaxed text-primary/70 sm:text-base">
+                  <h3 className="font-display text-3xl font-normal text-ink">多謝你嘅查詢！</h3>
+                  <p className="max-w-sm text-sm leading-relaxed text-ink/70 sm:text-base">
                     我哋已收到你的資料，會喺 1 個工作天內透過電話或電郵與你聯絡。
                   </p>
-                  <Button as="button" variant="primary" onClick={() => {
+                  <Button
+                    as="button"
+                    variant="outline"
+                    onClick={() => {
                       setForm(INITIAL_FORM);
                       setSubmitted(false);
                     }}
+                    chip={false}
                   >
                     再提交一份
                   </Button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate>
-                  <h3 className="font-heading text-xl font-bold text-primary">預約免費查詢</h3>
-                  <p className="mt-2 text-sm text-primary/70">帶 * 為必填項目</p>
+                  <h3 className="font-display text-3xl font-normal text-ink">預約免費查詢</h3>
+                  <p className="mt-2 text-sm text-ink/60">帶 * 為必填項目</p>
 
                   <div className="mt-7 grid gap-5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="name" className="mb-2 block text-sm font-semibold text-primary">
+                      <label htmlFor="name" className="mb-2 block text-sm font-semibold text-ink">
                         姓名 *
                       </label>
                       <input
@@ -201,14 +205,14 @@ export default function Contact() {
                         className={`${inputClasses} ${errors.name ? 'border-red-500/70 focus:ring-red-300' : ''}`}
                       />
                       {errors.name && (
-                        <p id="name-error" role="alert" className="mt-2 text-xs font-medium text-red-600">
+                        <p id="name-error" role="alert" className="mt-2 text-xs font-medium text-red-700">
                           {errors.name}
                         </p>
                       )}
                     </div>
 
                     <div>
-                      <label htmlFor="company" className="mb-2 block text-sm font-semibold text-primary">
+                      <label htmlFor="company" className="mb-2 block text-sm font-semibold text-ink">
                         公司名稱
                       </label>
                       <input
@@ -224,7 +228,7 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label htmlFor="phone" className="mb-2 block text-sm font-semibold text-primary">
+                      <label htmlFor="phone" className="mb-2 block text-sm font-semibold text-ink">
                         電話 *
                       </label>
                       <input
@@ -242,14 +246,14 @@ export default function Contact() {
                         className={`${inputClasses} ${errors.phone ? 'border-red-500/70 focus:ring-red-300' : ''}`}
                       />
                       {errors.phone && (
-                        <p id="phone-error" role="alert" className="mt-2 text-xs font-medium text-red-600">
+                        <p id="phone-error" role="alert" className="mt-2 text-xs font-medium text-red-700">
                           {errors.phone}
                         </p>
                       )}
                     </div>
 
                     <div>
-                      <label htmlFor="email" className="mb-2 block text-sm font-semibold text-primary">
+                      <label htmlFor="email" className="mb-2 block text-sm font-semibold text-ink">
                         電郵 *
                       </label>
                       <input
@@ -266,14 +270,14 @@ export default function Contact() {
                         className={`${inputClasses} ${errors.email ? 'border-red-500/70 focus:ring-red-300' : ''}`}
                       />
                       {errors.email && (
-                        <p id="email-error" role="alert" className="mt-2 text-xs font-medium text-red-600">
+                        <p id="email-error" role="alert" className="mt-2 text-xs font-medium text-red-700">
                           {errors.email}
                         </p>
                       )}
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label htmlFor="interest" className="mb-2 block text-sm font-semibold text-primary">
+                      <label htmlFor="interest" className="mb-2 block text-sm font-semibold text-ink">
                         查詢類型
                       </label>
                       <select
@@ -290,7 +294,7 @@ export default function Contact() {
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label htmlFor="message" className="mb-2 block text-sm font-semibold text-primary">
+                      <label htmlFor="message" className="mb-2 block text-sm font-semibold text-ink">
                         留言
                       </label>
                       <textarea
@@ -308,7 +312,7 @@ export default function Contact() {
                   <div className="mt-6">
                     <label
                       htmlFor="consent"
-                      className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-primary/70"
+                      className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-ink/70"
                     >
                       <input
                         id="consent"
@@ -318,27 +322,22 @@ export default function Contact() {
                         onChange={update('consent')}
                         aria-invalid={Boolean(errors.consent)}
                         aria-describedby={errors.consent ? 'consent-error' : undefined}
-                        className="mt-0.5 h-5 w-5 shrink-0 rounded border-primary/30 accent-[#0A2540] focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+                        className="mt-0.5 h-5 w-5 shrink-0 rounded border-ink/30 accent-[#181611] focus:outline-none focus:ring-2 focus:ring-amber focus:ring-offset-2"
                       />
-                      <span>
-                        我同意 abc company 使用上述資料與我聯絡及提供課程資訊。
-                      </span>
+                      <span>我同意 abc company 使用上述資料與我聯絡及提供課程資訊。</span>
                     </label>
                     {errors.consent && (
-                      <p id="consent-error" role="alert" className="mt-2 text-xs font-medium text-red-600">
+                      <p id="consent-error" role="alert" className="mt-2 text-xs font-medium text-red-700">
                         {errors.consent}
                       </p>
                     )}
                   </div>
 
                   <div className="mt-7">
-                    <Button as="button" type="submit" variant="primary" size="lg" className="w-full">
+                    <Button as="button" type="submit" variant="dark" size="lg" className="w-full">
                       立即預約查詢
-                      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M5 12h14M13 6l6 6-6 6" />
-                      </svg>
                     </Button>
-                    <p className="mt-3 text-center text-xs text-primary/70">
+                    <p className="mt-3 text-center text-xs text-ink/70">
                       你嘅資料只會用於回覆本次查詢，絕不分享予第三方。
                     </p>
                   </div>

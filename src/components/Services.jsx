@@ -47,30 +47,31 @@ export default function Services() {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="scroll-mt-24 bg-mist py-20 sm:py-28"
+      className="scroll-mt-24 bg-cream py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           id="services-title"
+          align="left"
           eyebrow="Services"
-          title="服務"
+          title="唔使識寫 code，都寫到網頁。"
           lead="目前提供一條完整路線：AI Lesson。由概念到上線，四堂之內帶你行完成個過程。"
         />
 
-        {/* Featured offering */}
-        <Reveal>
-          <div className="grid gap-10 rounded-[2rem] border border-primary/10 bg-white p-6 shadow-soft sm:p-10 lg:grid-cols-2 lg:gap-14">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-accent/20 px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-primary">
-                主打服務
+        <div className="grid gap-6 lg:grid-cols-2">
+          {/* Dark offering card */}
+          <Reveal>
+            <div className="flex h-full flex-col rounded-[2rem] bg-ink p-7 text-cream shadow-lift sm:p-10">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-amber">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
+                  <path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z" />
+                </svg>
               </span>
-              <h3 className="mt-5 font-heading text-3xl font-extrabold tracking-tight text-primary sm:text-4xl">
-                AI Lesson
-              </h3>
-              <p className="mt-2 text-base font-semibold text-primary/70">
+              <h3 className="mt-7 font-display text-4xl font-normal sm:text-5xl">AI Lesson</h3>
+              <p className="mt-2 text-sm font-bold uppercase tracking-widest text-amber">
                 學習用 OpenCode 寫網頁
               </p>
-              <p className="mt-5 leading-relaxed text-primary/70">
+              <p className="mt-5 leading-relaxed text-cream/70">
                 為對 AI solution 有興趣的中小企而設。唔使任何程式基礎，導師會由提示詞開始，
                 帶你一步一步用 OpenCode 生成、修改並發佈一個真正屬於你業務的網頁。
               </p>
@@ -82,8 +83,8 @@ export default function Services() {
                   '涵蓋提示詞、生成、修改、發佈全流程',
                   '課後 30 日 WhatsApp 支援，跟到你識為止',
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-primary/80 sm:text-base">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-1 h-4 w-4 shrink-0 text-primary" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-cream/85 sm:text-base">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-1 h-4 w-4 shrink-0 text-amber" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M20 6L9 17l-5-5" />
                     </svg>
                     {item}
@@ -91,53 +92,55 @@ export default function Services() {
                 ))}
               </ul>
 
-              <div className="mt-9">
-                <Button href="#contact" variant="primary" size="lg">
+              <div className="mt-auto pt-9">
+                <Button href="#contact" variant="amber" size="lg">
                   立即預約查詢
                 </Button>
               </div>
             </div>
+          </Reveal>
 
-            {/* Curriculum panel */}
-            <div className="rounded-3xl bg-primary p-6 text-mist shadow-lift sm:p-8">
-              <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
+          {/* White curriculum card with numbered pill rows */}
+          <Reveal delay={100}>
+            <div className="flex h-full flex-col rounded-[2rem] border border-ink/10 bg-white p-7 shadow-soft sm:p-10">
+              <h4 className="text-xs font-bold uppercase tracking-[0.22em] text-ink/60">
                 課程流程
               </h4>
-              <ol className="mt-6 space-y-5">
+              <ol className="mt-4 flex-1">
                 {CURRICULUM.map((item) => (
-                  <li key={item.n} className="flex gap-4 border-b border-white/10 pb-5 last:border-0 last:pb-0">
+                  <li key={item.n} className="flex gap-4 border-b border-ink/10 py-5 last:border-0">
                     <span
                       aria-hidden="true"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/15 font-heading text-[11px] font-bold text-accent"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink font-sans text-[11px] font-bold text-cream"
                     >
                       {item.n}
                     </span>
                     <span>
-                      <span className="block text-sm font-semibold">{item.title}</span>
-                      <span className="mt-1 block text-sm leading-relaxed text-mist/60">
+                      <span className="block text-base font-semibold text-ink">{item.title}</span>
+                      <span className="mt-1 block text-sm leading-relaxed text-ink/60">
                         {item.desc}
                       </span>
                     </span>
                   </li>
                 ))}
               </ol>
-              <p className="mt-6 rounded-2xl bg-white/10 px-4 py-3 text-sm text-mist/80">
+              <p className="mt-4 rounded-full bg-cream-card px-4 py-2.5 text-center text-xs font-medium text-ink/70 sm:text-sm">
                 4 堂 × 2.5 小時 · 線上或到訪 · 可安排企業內部培訓
               </p>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
         {/* Outcomes grid */}
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
           {OUTCOMES.map((item, i) => (
             <Reveal key={item.title} delay={i * 90}>
-              <article className="group h-full rounded-3xl border border-primary/10 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/25 hover:shadow-lift">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/20 text-primary transition-colors duration-300 group-hover:bg-accent">
+              <article className="group h-full rounded-[1.75rem] border border-ink/10 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-amber transition-transform duration-300 group-hover:-rotate-3">
                   {item.icon}
                 </span>
-                <h3 className="mt-5 font-heading text-lg font-bold text-primary">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-primary/70">{item.desc}</p>
+                <h3 className="mt-6 font-display text-2xl font-normal text-ink">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink/65">{item.desc}</p>
               </article>
             </Reveal>
           ))}

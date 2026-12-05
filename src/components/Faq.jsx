@@ -13,7 +13,7 @@ const FAQS = [
   },
   {
     q: '課程幾耐？進度點安排？',
-    a: '共 4 堂，每堂 2.5 小時，可按團隊時間弹性編排（建議一星期一堂）。企業內部培訓可另行安排全日或分段課程。',
+    a: '共 4 堂，每堂 2.5 小時，可按團隊時間彈性編排（建議一星期一堂）。企業內部培訓可另行安排全日或分段課程。',
   },
   {
     q: '學完之後有支援嗎？',
@@ -30,7 +30,7 @@ function FaqItem({ item, index, open, onToggle }) {
   const buttonId = `faq-button-${index}`;
 
   return (
-    <div className="rounded-2xl border border-primary/10 bg-white shadow-soft transition-colors duration-300 has-[:focus-visible]:border-primary/40">
+    <div className="rounded-[1.4rem] border border-ink/10 bg-white shadow-soft transition-colors duration-300 has-[:focus-visible]:border-ink/40">
       <h3>
         <button
           type="button"
@@ -38,15 +38,15 @@ function FaqItem({ item, index, open, onToggle }) {
           aria-expanded={open}
           aria-controls={panelId}
           onClick={onToggle}
-          className="flex w-full items-center justify-between gap-5 rounded-2xl px-5 py-5 text-left transition-colors duration-200 hover:text-primary/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-7"
+          className="flex w-full items-center justify-between gap-5 rounded-[1.4rem] px-5 py-5 text-left transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:px-7"
         >
-          <span className="font-heading text-base font-semibold text-primary sm:text-lg">
+          <span className="font-display text-xl font-normal text-ink sm:text-2xl">
             {item.q}
           </span>
           <span
             aria-hidden="true"
             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
-              open ? 'rotate-45 bg-accent text-primary' : 'bg-primary/5 text-primary'
+              open ? 'rotate-45 bg-ink text-cream' : 'bg-cream-card text-ink'
             }`}
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
@@ -63,7 +63,7 @@ function FaqItem({ item, index, open, onToggle }) {
         hidden={!open}
         className="px-5 pb-5 sm:px-7"
       >
-        <p className="border-t border-primary/10 pt-4 text-sm leading-relaxed text-primary/70 sm:text-base">
+        <p className="border-t border-ink/10 pt-4 text-sm leading-relaxed text-ink/70 sm:text-base">
           {item.a}
         </p>
       </div>
@@ -75,7 +75,7 @@ export default function Faq() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 bg-mist py-20 sm:py-28">
+    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24 bg-cream py-20 sm:py-28">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <SectionHeading
           id="faq-title"

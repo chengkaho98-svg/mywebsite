@@ -80,10 +80,11 @@ for (const vp of VIEWPORTS) {
       .filter((id) => id && !ids.has(id));
   });
 
-  // 3) Fonts (headings use Inter 600-800; body uses Manrope 400-700)
+  // 3) Fonts (headings: Instrument Serif + Noto Serif TC; body: Manrope)
   const fonts = await page.evaluate(() => ({
     status: document.fonts.status,
-    interBold: document.fonts.check('bold 16px Inter') || document.fonts.check('800 16px Inter'),
+    instrument: document.fonts.check('16px "Instrument Serif"'),
+    notoSerifTC: document.fonts.check('16px "Noto Serif TC"', '讓團隊自己寫出第一個網頁'),
     manrope: document.fonts.check('16px Manrope'),
   }));
 

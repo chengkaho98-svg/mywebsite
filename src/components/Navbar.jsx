@@ -8,20 +8,20 @@ const LINKS = [
   { href: '#faq', label: '常見問題' },
 ];
 
-function Logo() {
+function Logo({ light }) {
   return (
     <a href="#top" className="group flex items-center gap-3">
       <span
         aria-hidden="true"
-        className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent font-heading text-sm font-extrabold text-primary shadow-lg shadow-accent/20 transition-transform duration-300 group-hover:-rotate-6"
+        className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber font-display text-lg text-ink transition-transform duration-300 group-hover:-rotate-6"
       >
         a
       </span>
       <span className="flex flex-col leading-none">
-        <span className="font-heading text-base font-bold tracking-tight text-mist">
+        <span className={`font-sans text-base font-bold tracking-tight transition-colors ${light ? 'text-white' : 'text-ink'}`}>
           abc company
         </span>
-        <span className="mt-1 hidden text-[11px] font-medium tracking-wide text-mist/60 sm:block">
+        <span className={`mt-1 hidden text-[11px] font-medium tracking-wide transition-colors sm:block ${light ? 'text-white/60' : 'text-ink/60'}`}>
           Let&apos;s code together
         </span>
       </span>
@@ -48,22 +48,23 @@ export default function Navbar() {
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
+  const light = !scrolled && !menuOpen;
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
         scrolled || menuOpen
-          ? 'border-white/10 bg-primary/85 shadow-lg shadow-primary/20 backdrop-blur-xl'
+          ? 'border-ink/10 bg-cream/85 shadow-lg shadow-ink/10 backdrop-blur-xl'
           : 'border-transparent bg-transparent'
       }`}
     >
       <nav
         aria-label="主導覽"
-        className={`mx-auto flex max-w-6xl items-center justify-between px-5 transition-all duration-300 sm:px-8 ${
+        className={`mx-auto flex max-w-7xl items-center justify-between px-5 transition-all duration-300 sm:px-8 ${
           scrolled ? 'py-3' : 'py-4 sm:py-5'
         }`}
       >
-        <Logo />
+        <Logo light={light} />
 
         {/* Desktop links */}
         <ul className="hidden items-center gap-8 md:flex">
@@ -71,7 +72,9 @@ export default function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="relative text-sm font-medium text-mist/75 transition-colors duration-200 hover:text-mist focus:outline-none focus-visible:text-accent"
+                className={`relative text-sm font-medium transition-colors duration-200 focus:outline-none focus-visible:text-amber ${
+                  light ? 'text-white/75 hover:text-white' : 'text-ink/70 hover:text-ink'
+                }`}
               >
                 {link.label}
               </a>
@@ -80,7 +83,7 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden md:block">
-          <Button href="#contact" variant="primaryDark" size="md">
+          <Button href="#contact" variant={light ? 'light' : 'dark'} size="md">
             立即預約查詢
           </Button>
         </div>
@@ -92,7 +95,9 @@ export default function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           aria-label={menuOpen ? '關閉選單' : '開啟選單'}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-mist transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden"
+          className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber md:hidden ${
+            light ? 'border-white/35 text-white hover:bg-white/10' : 'border-ink/25 text-ink hover:bg-ink/5'
+          }`}
         >
           {menuOpen ? (
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -110,15 +115,15 @@ export default function Navbar() {
       <div
         id="mobile-menu"
         hidden={!menuOpen}
-        className="border-t border-white/10 bg-primary/95 backdrop-blur-xl md:hidden"
+        className="border-t border-white/10 bg-ink/95 text-cream backdrop-blur-xl md:hidden"
       >
-        <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4 sm:px-8">
+        <ul className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 sm:px-8">
           {LINKS.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
                 onClick={closeMenu}
-                className="block rounded-xl px-4 py-3.5 text-base font-medium text-mist/80 transition-colors hover:bg-white/10 hover:text-mist focus:outline-none focus-visible:bg-white/10"
+                className="block rounded-xl px-4 py-3.5 text-base font-medium text-cream/80 transition-colors hover:bg-white/10 hover:text-cream focus:outline-none focus-visible:bg-white/10"
               >
                 {link.label}
               </a>
@@ -127,7 +132,7 @@ export default function Navbar() {
           <li className="mt-2 pb-2">
             <Button
               href="#contact"
-              variant="primaryDark"
+              variant="light"
               size="lg"
               className="w-full"
               onClick={closeMenu}

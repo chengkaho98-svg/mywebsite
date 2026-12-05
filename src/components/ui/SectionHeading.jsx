@@ -16,22 +16,17 @@ export default function SectionHeading({
     <div className={`mb-12 flex flex-col gap-5 sm:mb-16 ${alignment} ${className}`}>
       <p
         className={`flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.22em] ${
-          isDark ? 'text-accent' : 'text-primary/70'
+          isDark ? 'text-amber' : 'text-ink/70'
         }`}
       >
-        <span
-          aria-hidden="true"
-          className={`inline-block h-1.5 w-1.5 rounded-full ${
-            isDark ? 'bg-accent' : 'bg-accent ring-1 ring-primary/20'
-          }`}
-        />
+        <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rounded-full bg-amber" />
         {eyebrow}
       </p>
 
       <h2
         id={id}
-        className={`max-w-3xl font-heading text-3xl font-extrabold leading-[1.15] tracking-tight sm:text-4xl lg:text-5xl ${
-          isDark ? 'text-mist' : 'text-primary'
+        className={`max-w-3xl font-display text-4xl font-normal leading-[1.12] sm:text-5xl lg:text-6xl ${
+          isDark ? 'text-cream' : 'text-ink'
         }`}
       >
         {title}
@@ -40,7 +35,7 @@ export default function SectionHeading({
       {lead && (
         <p
           className={`max-w-2xl text-base leading-relaxed sm:text-lg ${
-            isDark ? 'text-mist/70' : 'text-primary/70'
+            isDark ? 'text-cream/70' : 'text-ink/70'
           }`}
         >
           {lead}
